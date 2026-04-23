@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Cérebro em Foco — Edição Especial: Epilepsia</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lora:ital,wght@0,400;0,600;1,400&family=Oswald:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f5f0e8;
+            --paper-dark: #ede7d5;
+            --red: #c0392b;
+            --red-light: #e74c3c;
+            --gold: #b8860b;
+            --blue: #1a3a5c;
+            --gray: #6b6b6b;
+            --rule: #1a1a1a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #d4cdb8;
+            font-family: 'Lora', Georgia, serif;
+            color: var(--ink);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .box-aviso {
+            background: var(--paper-dark);
+            padding: 16px;
+            border-top: 3px solid var(--gold);
+        }
+
+        .frase-socorro {
+            font-family: 'Oswald';
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--red);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .texto-pequeno {
+            font-family: 'Oswald';
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 8px;
+
+        }
+
+        .destaque {
+            font-size: 0.8rem;
+            line-height: 1.7;
+        }
+
+        .texto-edicao {
+            font-family: 'oswald';
+            font-size: 0, 75rem;
+            letter-spacing: 0, 2em;
+            font-weight: 600;
+        }
+
+        .quadro-integrantes {
+            border: 2px solid #c0392b;
+            background-color: #fdf2f2;
+            border-radius: 6px;
+            padding: 18px 24px;
+            margin: 16px 0;
+            width: fit-content;
+        }
+
+        .quadro-integrantes .titulo {
+            font-family: Georgia, serif;
+            font-size: 14px;
+            color: #c0392b;
+            font-weight: bold;
+            margin: 0 0 8px 0;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .quadro-integrantes ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .quadro-integrantes li {
+            color: #c0392b;
+            font-family: Georgia, serif;
+            font-size: 15px;
+            padding: 3px 0;
+        }
+
+        .paper {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--paper);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .treatment-section {
+            padding-bottom: 0;
+        }
+
+        /* Noise texture overlay */
+        .paper::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        .paper>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== MASTHEAD ===== */
+        .masthead {
+            border-bottom: 4px double var(--rule);
+            padding: 0;
+            text-align: center;
+            background: var(--paper-dark);
+        }
+
+        .masthead-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 24px;
+            border-bottom: 1px solid var(--rule);
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gray);
+        }
+
+        .masthead-title {
+            padding: 18px 24px 8px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            font-weight: 900;
+            line-height: 0.95;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+        }
+
+        .masthead-title span {
+            color: var(--red);
+        }
+
+        .masthead-subtitle {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(0.6rem, 1.5vw, 0.85rem);
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gray);
+            padding: 4px 24px 16px;
+            border-bottom: 2px solid var(--rule);
+        }
+
+        .masthead-edition {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 24px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .edition-tag {
+            background: var(--red);
+            color: white;
+            padding: 2px 10px;
+            font-weight: 600;
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            border-bottom: 3px solid var(--rule);
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .hero-main {
+            padding: 28px 20px 28px 24px;
+            border-right: 2px solid var(--rule);
+        }
+
+        .hero-kicker {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--red);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .hero-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+            font-weight: 900;
+            line-height: 1.08;
+            margin-bottom: 14px;
+        }
+
+        .hero-deck {
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: #333;
+            margin-bottom: 16px;
+            font-style: italic;
+            border-left: 3px solid var(--red);
+            padding-left: 14px;
+        }
+
+        .hero-body {
+            font-size: 0.88rem;
+            line-height: 1.7;
+            color: var(--ink);
+            column-count: 2;
+            column-gap: 20px;
+        }
+
+        .hero-visual {
+            padding: 28px 24px 28px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: var(--ink);
+            color: var(--paper);
+            gap: 20px;
+        }
+
+        /* Brain SVG */
+        .brain-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brain-pulse {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px solid var(--red);
+            animation: pulse-ring 2.5s ease-out infinite;
+        }
+
+        .brain-pulse:nth-child(2) {
+            animation-delay: 0.8s;
+        }
+
+        .brain-pulse:nth-child(3) {
+            animation-delay: 1.6s;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.7);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        .brain-icon {
+            width: 120px;
+            height: 120px;
+            fill: none;
+            stroke: var(--paper);
+            stroke-width: 1.5;
+            position: relative;
+            z-index: 1;
+            animation: brain-glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes brain-glow {
+            from {
+                filter: drop-shadow(0 0 4px rgba(192, 57, 43, 0.6));
+            }
+
+            to {
+                filter: drop-shadow(0 0 14px rgba(192, 57, 43, 1));
+            }
+        }
+
+        .eeg-wave {
+            width: 100%;
+            height: 60px;
+        }
+
+        .wave-path {
+            stroke: var(--red);
+            stroke-width: 2;
+            fill: none;
+            stroke-dasharray: 600;
+            stroke-dashoffset: 600;
+            animation: draw-wave 3s linear infinite;
+        }
+
+        @keyframes draw-wave {
+            0% {
+                stroke-dashoffset: 600;
+            }
+
+            60% {
+                stroke-dashoffset: 0;
+            }
+
+            100% {
+                stroke-dashoffset: -600;
+            }
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 10px 8px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--red);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.55rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.65);
+            margin-top: 3px;
+        }
+
+        /* ===== DIVIDER ===== */
+        .section-rule {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 24px;
+            margin: 0;
+            background: var(--ink);
+        }
+
+        .section-rule-line {
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .section-rule-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--paper);
+            font-weight: 600;
+            padding: 8px 0;
+            white-space: nowrap;
+        }
+
+        /* ===== CONTENT GRID ===== */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            border-bottom: 3px solid var(--rule);
+        }
+
+        .content-col {
+            padding: 24px 20px;
+            border-right: 1px solid rgba(0, 0, 0, 0.25);
+        }
+
+        .content-col:last-child {
+            border-right: none;
+        }
+
+        .col-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--red);
+            line-height: 1;
+            opacity: 0.18;
+            position: absolute;
+            top: -10px;
+            right: 0;
+        }
+
+        .col-header {
+            position: relative;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--rule);
+        }
+
+        .col-kicker {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--red);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .col-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .col-body {
+            font-size: 0.82rem;
+            line-height: 1.72;
+        }
+
+        .col-body p {
+            margin-bottom: 10px;
+        }
+
+        /* ===== CALLOUT BOX ===== */
+        .callout {
+            background: var(--ink);
+            color: var(--paper);
+            padding: 16px 18px;
+            margin: 14px 0;
+            border-left: 4px solid var(--red);
+        }
+
+        .callout-label {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.55rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--red);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .callout-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.9rem;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        /* Pull quote */
+        .pull-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-style: italic;
+            font-weight: 700;
+            line-height: 1.4;
+            color: var(--blue);
+            border-top: 2px solid var(--blue);
+            border-bottom: 2px solid var(--blue);
+            padding: 12px 0;
+            margin: 16px 0;
+            text-align: center;
+        }
+
+        /* ===== CRISIS TYPES SECTION ===== */
+        .crisis-section {
+            padding: 28px 24px;
+            border-bottom: 3px solid var(--rule);
+            background: var(--paper-dark);
+        }
+
+        .section-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.4rem, 3vw, 2.2rem);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 6px;
+            line-height: 1.1;
+        }
+
+        .section-byline {
+            text-align: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gray);
+            margin-bottom: 24px;
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .type-card {
+            background: var(--paper);
+            border-top: 4px solid var(--red);
+            padding: 16px;
+            box-shadow: 2px 3px 12px rgba(0, 0, 0, 0.12);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .type-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 4px 6px 20px rgba(0, 0, 0, 0.18);
+        }
+
+        .type-card:nth-child(2) {
+            border-top-color: var(--blue);
+        }
+
+        .type-card:nth-child(3) {
+            border-top-color: var(--gold);
+        }
+
+        .type-card:nth-child(4) {
+            border-top-color: #27ae60;
+        }
+
+        .type-icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .type-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            color: var(--ink);
+        }
+
+        .type-desc {
+            font-size: 0.78rem;
+            line-height: 1.65;
+            color: #444;
+        }
+
+        /* ===== ACTION SECTION ===== */
+        .action-section {
+            padding: 28px 24px;
+            border-bottom: 3px solid var(--rule);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        .action-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .action-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .action-steps {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .action-step {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 12px;
+            background: var(--paper-dark);
+            border-left: 3px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .step-do {
+            border-left-color: #27ae60;
+        }
+
+        .step-dont {
+            border-left-color: var(--red);
+        }
+
+        .step-do:hover,
+        .step-dont:hover {
+            background: #ece6d2;
+        }
+
+        .step-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #27ae60;
+            line-height: 1;
+            min-width: 28px;
+        }
+
+        .step-dont .step-num {
+            color: var(--red);
+        }
+
+        .step-text {
+            font-size: 0.82rem;
+            line-height: 1.6;
+        }
+
+        .step-text strong {
+            display: block;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .action-right {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .dont-box {
+            background: #fdf0ef;
+            border: 2px solid var(--red);
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .dont-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--red);
+            margin-bottom: 10px;
+        }
+
+        .dont-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .dont-list li {
+            display: flex;
+            gap: 10px;
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+
+        .dont-list li::before {
+            content: '✕';
+            color: var(--red);
+            font-weight: 700;
+            font-size: 0.8rem;
+            margin-top: 1px;
+            flex-shrink: 0;
+        }
+
+        /* ===== TREATMENT SECTION ===== */
+        .treatment-section {
+            padding: 28px 24px;
+            border-bottom: 3px solid var(--rule);
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 28px;
+        }
+
+        .treatment-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+
+        .treatment-kicker {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--red);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .treatment-deck {
+            font-size: 0.88rem;
+            line-height: 1.7;
+            color: #333;
+            margin-bottom: 18px;
+            font-style: italic;
+        }
+
+        .treatment-body {
+            font-size: 0.82rem;
+            line-height: 1.75;
+        }
+
+        .treatment-body p {
+            margin-bottom: 10px;
+        }
+
+        .treatment-sidebar {
+            background: var(--blue);
+            color: var(--paper);
+            padding: 20px;
+        }
+
+        .sidebar-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .treatment-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .treatment-item {
+            display: flex;
+            gap: 10px;
+            font-size: 0.8rem;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .treatment-item::before {
+            content: '→';
+            color: var(--red);
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--ink);
+            color: rgba(255, 255, 255, 0.55);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.58rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .masthead,
+        .hero,
+        .content-grid,
+        .crisis-section,
+        .action-section,
+        .treatment-section {
+            animation: fadeUp 0.7s ease forwards;
+        }
+
+        .crisis-section {
+            animation-delay: 0.1s;
+        }
+
+        .action-section {
+            animation-delay: 0.2s;
+        }
+
+        .treatment-section {
+            animation-delay: 0.3s;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 780px) {
+            body {
+                padding: 10px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-main {
+                border-right: none;
+                border-bottom: 2px solid var(--rule);
+            }
+
+            .hero-body {
+                column-count: 1;
+            }
+
+            .hero-visual {
+                padding: 24px;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-col {
+                border-right: none;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+            }
+
+            .content-col:last-child {
+                border-bottom: none;
+            }
+
+            .action-section {
+                grid-template-columns: 1fr;
+            }
+
+            .treatment-section {
+                grid-template-columns: 1fr;
+            }
+
+            .types-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .masthead-top {
+                font-size: 0.55rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .types-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="paper">
+
+        <!-- MASTHEAD -->
+        <header class="masthead">
+            <div class="masthead-top">
+                <span>Gustavo</span>
+                <span>Luiz Miguel</span>
+                <span>Tiago</span>
+            </div>
+            <div class="masthead-title">
+                O Cérebro <span>em Foco</span>
+            </div>
+            <div class="masthead-subtitle">Jornal Escolar — Saúde e Neurologia</div>
+            <div class="masthead-edition">
+                <span class="edition-tag">Edição Especial</span>
+                <span class="texto-edicao">— EPILEPSIA:
+                    Entendendo a Doença —</span>
+
+                <span class="edition-tag">Nº 01</span>
+            </div>
+        </header>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-main">
+                <div class="hero-kicker">Matéria Principal</div>
+                <h1 class="hero-headline">Epilepsia: O que acontece quando o cérebro entra em curto-circuito?</h1>
+                <p class="hero-deck">Mais de 50 milhões de pessoas ao redor do mundo convivem com a epilepsia. Entender
+                    essa condição é o primeiro passo para quebrar preconceitos e salvar vidas.</p>
+                <div class="hero-body">
+                    <p>A epilepsia é uma das doenças neurológicas mais antigas e mais comuns da humanidade. Registros de
+                        suas manifestações aparecem em textos médicos que datam de mais de 4.000 anos atrás. Apesar
+                        disso, ela ainda é cercada de muito mito, medo e desinformação.</p>
+                    <p>Definida como uma condição crônica do sistema nervoso central, a epilepsia se caracteriza pela
+                        predisposição do cérebro de gerar crises epilépticas de forma recorrente — resultado de
+                        descargas elétricas anormais entre os neurônios.</p>
+                    <p>Não se trata de uma única doença, mas de um conjunto de síndromes com causas, manifestações e
+                        prognósticos muito diferentes entre si. Conhecer suas particularidades é fundamental para que a
+                        sociedade acolha com empatia e aja com eficácia.</p>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="brain-container">
+                    <div class="brain-pulse"></div>
+                    <div class="brain-pulse"></div>
+                    <div class="brain-pulse"></div>
+                    <svg class="brain-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M50 20 C35 20 22 32 22 47 C22 55 26 62 32 67 C30 70 29 74 31 78 C33 82 38 84 43 82 L50 80 L57 82 C62 84 67 82 69 78 C71 74 70 70 68 67 C74 62 78 55 78 47 C78 32 65 20 50 20Z"
+                            stroke-linejoin="round" />
+                        <path d="M38 40 C38 40 42 35 50 37 C58 39 60 45 58 50" />
+                        <path d="M50 37 C50 37 55 32 62 34" />
+                        <path d="M32 52 C35 50 38 52 40 55" />
+                        <path d="M68 52 C65 50 62 52 60 55" />
+                        <path d="M42 62 C44 58 50 57 56 60 C58 62 57 66 54 67" />
+                        <circle cx="50" cy="50" r="3" stroke-width="1.5" />
+                    </svg>
+                </div>
+
+                <!-- EEG Wave -->
+                <svg class="eeg-wave" viewBox="0 0 320 60" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="10" fill="rgba(255,255,255,0.35)" font-family="Oswald" font-size="7"
+                        letter-spacing="2">ELETROENCEFALOGRAMA SIMULADO</text>
+                    <path class="wave-path"
+                        d="M0,35 L20,35 L25,20 L30,50 L35,15 L40,55 L45,30 L55,30 L60,35 L65,22 L70,48 L75,18 L80,52 L85,32 L100,32 L105,35 L160,35 L165,20 L170,50 L175,15 L180,55 L185,30 L200,30 L205,35 L210,22 L215,48 L220,18 L225,52 L230,32 L245,32 L250,35 L320,35" />
+                </svg>
+
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <div class="stat-num">50M</div>
+                        <div class="stat-label">Afetados no mundo</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num">3M</div>
+                        <div class="stat-label">Casos no Brasil</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num">70%</div>
+                        <div class="stat-label">Controlados com medicação</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num">40+</div>
+                        <div class="stat-label">Tipos de crises</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION RULE -->
+        <div class="section-rule">
+            <div class="section-rule-line"></div>
+            <div class="section-rule-title">O Que É · Causas · Diagnóstico</div>
+            <div class="section-rule-line"></div>
+        </div>
+
+        <!-- 3-COLUMN SECTION -->
+        <section class="content-grid">
+            <div class="content-col">
+                <div class="col-header">
+                    <div class="col-number">1</div>
+                    <div class="col-kicker">O Que É</div>
+                    <h2 class="col-title">Uma Tempestade Elétrica no Cérebro</h2>
+                </div>
+                <div class="col-body">
+                    <p>O cérebro funciona por meio de impulsos elétricos que permitem a comunicação entre bilhões de
+                        neurônios. Na epilepsia, esse sistema perde temporariamente o equilíbrio: um grupo de neurônios
+                        começa a disparar de forma sincronizada, intensa e descontrolada — como um curto-circuito.</p>
+                    <p>Esse evento é chamado de <strong>crise epiléptica</strong>. Dependendo de qual área do cérebro é
+                        afetada e de quanto ele se espalha, a crise pode se manifestar de formas muito diferentes:
+                        contrações musculares, ausências mentais, movimentos involuntários, sensações estranhas ou perda
+                        de consciência.</p>
+                    <div class="pull-quote">"A epilepsia não é fraqueza, nem possessão — é neurologia."</div>
+                    <p>Para ser diagnosticada como epilepsia, uma pessoa precisa ter tido pelo menos <strong>duas crises
+                            não provocadas</strong> com mais de 24h de intervalo, ou uma única crise com risco elevado
+                        de recorrência. O diagnóstico é clínico e neurológico.</p>
+                </div>
+            </div>
+
+            <div class="content-col">
+                <div class="col-header">
+                    <div class="col-number">2</div>
+                    <div class="col-kicker">O Que Causa as Crises</div>
+                    <h2 class="col-title">Gatilhos, Fatores e Origens da Doença</h2>
+                </div>
+                <div class="col-body">
+                    <p>Em muitos casos, a causa exata da epilepsia permanece desconhecida — nesses casos, chamamos de
+                        epilepsia <em>idiopática</em>. Mas diversas causas já são bem documentadas:</p>
+
+                    <div class="callout">
+                        <div class="callout-label">Principais Causas</div>
+                        <div class="callout-text">Genética · Lesões cerebrais · AVC · Tumores · Infecções (meningite,
+                            encefalite) · Malformações congênitas · Traumatismo craniano</div>
+                    </div>
+
+                    <p>Além das causas estruturais, existem <strong>gatilhos situacionais</strong> que podem desencadear
+                        uma crise em quem já tem epilepsia:</p>
+                    <p>• Privação de sono<br>• Estresse emocional intenso<br>• Luzes piscantes (fotossensibilidade)<br>•
+                        Consumo de álcool ou drogas<br>• Esquecimento da medicação<br>• Febre alta</p>
+                    <p>Conhecer os gatilhos individuais de cada paciente é uma parte crucial do tratamento e da
+                        prevenção de novas crises.</p>
+                </div>
+            </div>
+
+            <div class="content-col">
+                <div class="col-header">
+                    <div class="col-number">3</div>
+                    <div class="col-kicker">Diagnóstico</div>
+                    <h2 class="col-title">Como os Médicos Identificam a Epilepsia</h2>
+                </div>
+                <div class="col-body">
+                    <p>O diagnóstico da epilepsia começa com uma história clínica detalhada. O neurologista investigará
+                        como as crises se manifestam, há quanto tempo ocorrem, com que frequência e se há fatores
+                        desencadeantes.</p>
+                    <p>O principal exame utilizado é o <strong>Eletroencefalograma (EEG)</strong>, que registra a
+                        atividade elétrica do cérebro e pode identificar padrões anormais associados à epilepsia.</p>
+                    <p>Outros exames complementares incluem:</p>
+
+                    <div class="callout">
+                        <div class="callout-label">Exames Utilizados</div>
+                        <div class="callout-text">EEG · Ressonância Magnética · Tomografia Computadorizada · Exames de
+                            sangue · Análise genética (em alguns casos)</div>
+                    </div>
+
+                    <p>É importante ressaltar que ter uma única crise epiléptica não significa necessariamente ter
+                        epilepsia — ela pode ocorrer como resposta a febre alta, hipoglicemia ou outras condições
+                        tratáveis.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TIPOS DE CRISES -->
+        <section class="crisis-section">
+            <div class="section-headline">Os Tipos de Crises Epilépticas</div>
+            <div class="section-byline">Classificação pela Liga Internacional contra a Epilepsia (ILAE)</div>
+
+            <div class="types-grid">
+                <div class="type-card">
+                    <div class="type-icon">⚡</div>
+                    <div class="type-name">Crise Focal</div>
+                    <div class="type-desc">Origina-se em uma área específica de um hemisfério cerebral. Pode envolver
+                        movimentos involuntários, sensações estranhas, emoções súbitas ou automatismos. A pessoa pode ou
+                        não perder a consciência. Antes chamada de "crise parcial".</div>
+                </div>
+                <div class="type-card">
+                    <div class="type-icon">🌊</div>
+                    <div class="type-name">Crise Generalizada</div>
+                    <div class="type-desc">Envolve os dois hemisférios desde o início. Inclui as crises tônico-clônicas
+                        (popularmente conhecidas como "grande mal"), absências, mioclonias, crises atônicas e tônicas.
+                        Geralmente associada à perda de consciência.</div>
+                </div>
+                <div class="type-card">
+                    <div class="type-icon">💫</div>
+                    <div class="type-name">Crise de Ausência</div>
+                    <div class="type-desc">Muito comum em crianças. A pessoa "desliga" por alguns segundos, com olhar
+                        fixo e sem resposta. Pode ser confundida com distração. As crises duram de 5 a 30 segundos e
+                        podem ocorrer dezenas de vezes por dia.</div>
+                </div>
+                <div class="type-card">
+                    <div class="type-icon">🔄</div>
+                    <div class="type-name">Crise Tônico-Clônica</div>
+                    <div class="type-desc">É a forma mais conhecida de epilepsia. Inicia-se com rigidez muscular (fase
+                        tônica), seguida por contrações rítmicas (fase clônica). Pode haver perda de consciência, queda,
+                        mordedura de língua e confusão pós-crise.</div>
+                </div>
+                <div class="type-card">
+                    <div class="type-icon">✴️</div>
+                    <div class="type-name">Crise Mioclônica</div>
+                    <div class="type-desc">Caracterizada por espasmos musculares rápidos e breves, geralmente nos braços
+                        e ombros. Frequentemente ocorre logo após acordar. A consciência costuma ser preservada durante
+                        o episódio.</div>
+                </div>
+                <div class="type-card">
+                    <div class="type-icon">🧩</div>
+                    <div class="type-name">Crise Atônica</div>
+                    <div class="type-desc">Também chamada de "crise de queda" — há perda súbita do tônus muscular,
+                        fazendo a pessoa desabar. É de curta duração mas com alto risco de lesão por trauma. Uso de
+                        capacete protetor pode ser recomendado em casos frequentes.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMO AGIR -->
+        <section class="action-section">
+            <div class="action-left">
+                <div class="frase-socorro">
+                    Primeiros Socorros</div>
+                <h2 class="action-headline">O Que Fazer ao Ver Alguém em Crise</h2>
+                <ul class="action-steps">
+                    <li class="action-step step-do">
+                        <span class="step-num">1</span>
+                        <div class="step-text"><strong>Mantenha a calma</strong>A maioria das crises dura menos de 3
+                            minutos e passa sozinha. Seu serenidade fará a diferença para todos ao redor.</div>
+                    </li>
+                    <li class="action-step step-do">
+                        <span class="step-num">2</span>
+                        <div class="step-text"><strong>Proteja a cabeça</strong>Coloque algo macio sob a cabeça — uma
+                            jaqueta dobrada, bolsa ou sua própria mão. Isso evita traumatismo craniano durante as
+                            convulsões.</div>
+                    </li>
+                    <li class="action-step step-do">
+                        <span class="step-num">3</span>
+                        <div class="step-text"><strong>Vire de lado</strong>Gire suavemente a pessoa para o lado
+                            (posição de recuperação) para evitar engasgamento com saliva ou vômito. Nunca force o
+                            movimento.</div>
+                    </li>
+                    <li class="action-step step-do">
+                        <span class="step-num">4</span>
+                        <div class="step-text"><strong>Afaste objetos perigosos</strong>Retire objetos que possam causar
+                            ferimentos da área ao redor da pessoa. Afaste mobília, objetos pontiagudos, etc.</div>
+                    </li>
+                    <li class="action-step step-do">
+                        <span class="step-num">5</span>
+                        <div class="step-text"><strong>Marque o tempo da crise</strong>Registre a hora de início e fim.
+                            Crises com mais de 5 minutos exigem atendimento de emergência imediato (ligue 192 ou 193).
+                        </div>
+                    </li>
+                    <li class="action-step step-do">
+                        <span class="step-num">6</span>
+                        <div class="step-text"><strong>Fique ao lado até a recuperação</strong>Após a crise, a pessoa
+                            pode ficar confusa e desorientada. Converse com calma, explique o que aconteceu e ofereça
+                            suporte emocional.</div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="action-right">
+                <div class="dont-box">
+                    <div class="dont-title">⚠ Nunca Faça Isso</div>
+                    <ul class="dont-list">
+                        <li>Colocar objetos na boca da pessoa — isso pode causar lesões graves. A pessoa não vai
+                            "engolir a língua".</li>
+                        <li>Tentar imobilizar ou segurar os movimentos com força — você pode causar fraturas.</li>
+                        <li>Dar água ou remédios durante a crise — há risco de aspiração pulmonar.</li>
+                        <li>Deixar a pessoa sozinha antes de ela estar completamente recuperada e orientada.</li>
+                        <li>Fazer massagem cardíaca ou respiração artificial, a menos que a pessoa pare de respirar após
+                            a crise.</li>
+                        <li>Chamar atenção pública desnecessária — preservar a dignidade da pessoa é fundamental.</li>
+                    </ul>
+                </div>
+
+                <div class="box-aviso">
+                    <div class="frase-pequena">
+                        Quando Ligar para o SAMU (192)</div>
+                    <div class="destaque" • Crise que dura <strong>mais de 5 minutos</strong><br>
+                        • Segunda crise logo após a primeira<br>
+                        • Pessoa não recobra consciência após a crise<br>
+                        • Lesão grave durante a crise<br>
+                        • Primeira crise da vida da pessoa<br>
+                        • Crise em gestante ou criança pequena
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRATAMENTO -->
+        <section class="treatment-section">
+            <div>
+                <div class="treatment-kicker">Tratamento e Qualidade de Vida</div>
+                <h2 class="treatment-headline">Epilepsia Tem Tratamento — e Vida Normal é Possível</h2>
+                <p class="treatment-deck">Com o tratamento adequado, a maioria das pessoas com epilepsia consegue
+                    controlar suas crises e levar uma vida plena, independente e sem restrições significativas.</p>
+                <div class="treatment-body">
+                    <p>O tratamento da epilepsia é altamente individualizado e depende do tipo de crise, da síndrome
+                        epiléptica, da causa da doença e das características do paciente. O objetivo principal é
+                        eliminar ou reduzir ao máximo as crises, com o menor número de efeitos colaterais possível.</p>
+                    <p>Os <strong>medicamentos antiepilépticos (MAEs)</strong> são a primeira linha de tratamento.
+                        Existem mais de 30 fármacos disponíveis — como valproato, carbamazepina, lamotrigina e
+                        levetiracetam — que agem estabilizando a atividade elétrica dos neurônios. Cerca de 70% dos
+                        pacientes conseguem controle adequado com a medicação.</p>
+                    <p>Para os pacientes refratários (que não respondem a pelo menos dois medicamentos adequados),
+                        outras opções terapêuticas podem ser consideradas. A epilepsia não é sentença de limitação — é
+                        uma condição que, com acompanhamento especializado, pode e deve ser controlada.</p>
+                </div>
+            </div>
+
+            <div class="treatment-sidebar">
+                <div class="sidebar-title">Opções de Tratamento</div>
+                <ul class="treatment-list">
+                    <li class="treatment-item"><strong>Medicamentos Antiepilépticos</strong> — Primeira e principal
+                        escolha. Tomados diariamente para prevenir crises.</li>
+                    <li class="treatment-item"><strong>Cirurgia de Epilepsia</strong> — Indicada para casos focais
+                        refratários. Remove a área cerebral geradora das crises.</li>
+                    <li class="treatment-item"><strong>Dieta Cetogênica</strong> — Rica em gorduras e pobre em
+                        carboidratos. Eficaz especialmente em crianças com epilepsias específicas.</li>
+                    <li class="treatment-item"><strong>Neuroestimulação</strong> — Dispositivos implantados que enviam
+                        pulsos elétricos ao cérebro ou nervo vago para reduzir crises.</li>
+                    <li class="treatment-item"><strong>Acompanhamento Multidisciplinar</strong> — Psicólogo, assistente
+                        social, educador e neurologista juntos para qualidade de vida total.</li>
+
+                </ul>
+            </div>
+        </section>
+        
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-brand">O Cérebro em Foco</div>
+            <span>Trabalho Escolar — Área de Ciências &amp; Saúde — 2026</span>
+            <span>Fontes: OMS · Liga Internacional contra a Epilepsia · ABE · Ministério da Saúde do Brasil</span>
+        </footer>
+
+
+    </div>
+</body>
+
+</html>
